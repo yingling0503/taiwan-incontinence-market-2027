@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年台灣成人失禁照護用品市場深度研究報告 | 策略顧問互動版</title>
+
+  <!-- Google Fonts: Noto Serif TC (權威標題), Noto Sans TC (繁中閱讀), Inter (財經數字) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            mono: ['"Inter"', 'monospace']
+          },
+          colors: {
+            navy: {
+              950: '#09111F',
+              900: '#0F1B2E',
+              800: '#162844',
+              700: '#1E3A5F',
+              600: '#2A4E7C'
+            },
+            teal: {
+              600: '#0D9488',
+              700: '#0F766E'
+            },
+            gold: {
+              500: '#C59B27',
+              600: '#A67C1E'
+            }
+          },
+          boxShadow: {
+            'card': '0 1px 3px rgba(15, 27, 46, 0.06), 0 1px 2px rgba(15, 27, 46, 0.04)',
+            'card-hover': '0 10px 25px -5px rgba(15, 27, 46, 0.08), 0 4px 10px -2px rgba(15, 27, 46, 0.04)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Mermaid.js -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* 專業顧問風格基礎微調 */
+    body {
+      background-color: #F4F6F9;
+      color: #1E293B;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 顧問風格章節編號線 */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0F766E;
+    }
+    .section-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background-color: #C59B27;
+    }
+
+    /* 側邊導覽列作用中狀態 */
+    .nav-link.active {
+      background-color: rgba(15, 27, 46, 0.07);
+      color: #0F1B2E;
+      font-weight: 600;
+      border-left: 3px solid #0D9488;
+    }
+
+    /* Mermaid 容器樣式 */
+    .mermaid-viewport {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+      background-image: radial-gradient(#CBD5E1 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+      overflow: auto;
+      cursor: zoom-in;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mermaid-viewport:hover {
+      border-color: #0D9488;
+      box-shadow: 0 4px 16px rgba(13, 148, 136, 0.1);
+    }
+    .mermaid-viewport svg {
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 全螢幕放大檢視器畫布 */
+    #mermaid-modal-canvas {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    #mermaid-modal-canvas:active {
+      cursor: grabbing;
+    }
+    #mermaid-modal-stage svg {
+      max-width: none !important;
+      height: auto !important;
+    }
+
+    /* 自訂滑桿 (敏感度模型) */
+    input[type="range"].consulting-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"].consulting-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0F1B2E;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"].consulting-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: #0D9488;
+    }
+
+    /* 細緻捲軸 */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    @media print {
+      aside, #mobile-header, #mermaid-modal, .no-print {
+        display: none !important;
+      }
+      main {
+        margin-left: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-teal-600/20 selection:text-navy-900">
+
+  <!-- 行動端頂部導覽列 -->
+  <header id="mobile-header" class="lg:hidden sticky top-0 z-40 bg-navy-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded bg-teal-600 flex items-center justify-center font-serif font-bold text-sm">27</div>
+      <div>
+        <div class="text-xs text-slate-300 tracking-wider uppercase">Strategy Brief</div>
+        <div class="text-sm font-semibold leading-tight">台灣成人失禁照護市場</div>
+      </div>
+    </div>
+    <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-navy-800 transition" aria-label="開啟目錄">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </header>
+
+  <!-- 行動端抽屜選單 -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-navy-950/60 backdrop-blur-sm"></div>
+    <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col">
+      <div class="p-5 bg-navy-900 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-gold-500 font-semibold tracking-widest uppercase">EXECUTIVE REPORT</p>
+          <h2 class="font-serif text-base font-bold mt-0.5">章節導覽</h2>
+        </div>
+        <button id="mobile-menu-close" class="p-2 rounded-lg hover:bg-navy-800" aria-label="關閉選單">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <nav id="mobile-nav-list" class="flex-1 overflow-y-auto py-3 px-2 space-y-1 text-sm"></nav>
+    </div>
+  </div>
+
+  <div class="flex min-h-screen">
+    <!-- 桌面端左側固定顧問目錄欄 -->
+    <aside class="hidden lg:flex lg:flex-col w-72 shrink-0 bg-white border-r border-slate-200/90 fixed inset-y-0 left-0 z-30">
+      <!-- 品牌/報告識別頭 -->
+      <div class="px-6 py-6 bg-navy-900 text-white border-b border-navy-800">
+        <div class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-gold-500 uppercase">
+          <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+          Healthcare &amp; Consumer Practice
+        </div>
+        <h1 class="font-serif text-lg font-bold leading-snug mt-2">
+          2027 台灣成人失禁照護<br />市場深度研究報告
+        </h1>
+        <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+          <span>調查基準日</span>
+          <span class="font-mono text-white">2026-12-08</span>
+        </div>
+      </div>
+
+      <!-- 章節導覽連結 -->
+      <nav id="desktop-nav-list" class="flex-1 overflow-y-auto py-4 px-3 space-y-1 text-[13.5px] text-slate-600">
+        <!-- JS 自動同步渲染 -->
+      </nav>
+
+      <!-- 側邊欄底部快速工具與可信度圖例 -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50/80 space-y-3">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">資料可信度標示</div>
+        <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+          <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>已確認實績
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-sky-50 text-sky-800 border border-sky-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span>推估數據
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>2027模型情境
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-rose-50 text-rose-800 border border-rose-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>資料缺口
+          </span>
+        </div>
+        <button onclick="scrollToSection('simulator-card')" class="w-full py-2 px-3 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-medium flex items-center justify-center gap-2 transition">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-teal-400"></i>
+          2027 市場敏感度試算器
+        </button>
+      </div>
+    </aside>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 lg:ml-72 min-w-0">
+      <!-- 頂部顧問報告封面橫幅 -->
+      <section id="sec-hero" class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden">
+        <!-- 微妙幾何格線裝飾 -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: linear-gradient(to right, #94A3B8 1px, transparent 1px), linear-gradient(to bottom, #94A3B8 1px, transparent 1px); background-size: 48px 48px;"></div>
+        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-teal-600/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs font-medium mb-4">
+            <span class="px-2.5 py-1 rounded bg-gold-500/20 text-amber-300 border border-gold-500/40 tracking-wider uppercase">
+              Executive Market Intelligence
+            </span>
+            <span class="px-2.5 py-1 rounded bg-white/10 text-slate-200 border border-white/15">
+              基準日：2026年12月8日
+            </span>
+            <span class="px-2.5 py-1 rounded bg-teal-600/25 text-teal-200 border border-teal-500/30">
+              Bottom-Up 情境模型 × 全通路盤點
+            </span>
+          </div>
+
+          <h1 class="font-serif text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-tight max-w-4xl">
+            2027年台灣成人失禁照護用品<br class="hidden sm:inline" />市場深度研究報告
+          </h1>
+
+          <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+            台灣已於2025年底正式進入超高齡社會。2027年核心競爭單位正從<strong class="text-white font-semibold">「一片紙尿褲」</strong>重塑為<strong class="text-teal-300 font-semibold">「一次排泄照護」</strong>——需求正從單一厚重黏貼式產品，加速分流為六大精準場景與整合照護方案。
+          </p>
+
+          <!-- 四大核心 KPI 卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-8">
+            <div class="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-xs text-slate-300">
+                <span>2027 基準零售規模</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-semibold">2027模型</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-xs text-slate-300">NT$</span>
+                <span class="text-3xl font-bold tabular-nums text-white">83.5</span>
+                <span class="text-sm font-medium text-teal-300">億元</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">區間：保守 67.3億 ～ 樂觀 106.5億</p>
+            </div>
+
+            <div class="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-xs text-slate-300">
+                <span>65歲以上高齡人口</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">國發會2026</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-3xl font-bold tabular-nums text-white">485.8</span>
+                <span class="text-sm font-medium text-teal-300">萬人</span>
+                <span class="text-xs text-slate-300">(20.9%)</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">2035年將達 629.9萬人 (占比 28.7%)</p>
+            </div>
+
+            <div class="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-xs text-slate-300">
+                <span>長照實際使用人數</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">2025實績</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-3xl font-bold tabular-nums text-white">61.7</span>
+                <span class="text-sm font-medium text-teal-300">萬人</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">居家服務達 400,764人 (64.9%)</p>
+            </div>
+
+            <div class="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-xs text-slate-300">
+                <span>產業紙尿褲總銷量</span>
+                <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-semibold">2026推估</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-3xl font-bold tabular-nums text-white">6.38</span>
+                <span class="text-sm font-medium text-teal-300">億片</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">年增 +2.7% (內銷 +2.9% / 外銷 +1.2%)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 主體報告容器 -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-14">
+
+        <!-- ================================================================ -->
+        <!-- SECTION 1: 執行摘要與 2027 市場規模模型 -->
+        <!-- ================================================================ -->
+        <section id="sec-exec" class="scroll-mt-20 space-y-6">
+          <div>
+            <div class="section-eyebrow">Section 01 — Executive Summary</div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1.5">
+              執行摘要、決策結論與 2027 市場規模模型
+            </h2>
+          </div>
+
+          <!-- 顧問核心結論框 (Executive Callout) -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <div class="bg-navy-900/5 border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-semibold text-navy-900 text-sm">
+                <i data-lucide="compass" class="w-4 h-4 text-teal-600"></i>
+                核心策略判讀（Management Takeaway）
+              </div>
+              <span class="text-xs text-slate-500">優先資源配置排序建議</span>
+            </div>
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <p class="text-sm leading-relaxed text-slate-700">
+                  台灣成人失禁市場的核心驅動力已非單純「高齡人口線性增加」，而是<strong class="text-navy-900">居家長照擴張、照護人力吃緊、輕度失禁去污名化、產品分級化</strong>，以及機構對<strong class="text-navy-900">照護效率與 IAD（失禁性皮膚炎）防護</strong>的同步升級。
+                </p>
+                <div class="p-4 rounded-lg bg-slate-50 border-l-4 border-gold-500 text-sm text-navy-900">
+                  <div class="font-bold mb-1">雙軌市場本質差異：</div>
+                  <ul class="space-y-1 text-xs sm:text-[13px] text-slate-700">
+                    <li>• <strong>機構 B2B 市場：</strong>銷售「每次照護總成本與換片效率」</li>
+                    <li>• <strong>零售 B2C 市場：</strong>銷售「隱形、薄型、活動性與個人尊嚴」</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200/80">
+                  <div class="text-[11px] font-bold tracking-wider text-teal-700 uppercase">Priority 01</div>
+                  <div class="font-bold text-navy-900 mt-1 text-sm">三條成長主線</div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">優先建立<strong>薄型褲型</strong>、<strong>男女分流輕失禁</strong>與<strong>高吸收夜用尿片</strong>，搶占高毛利與滲透紅利。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200/80">
+                  <div class="text-[11px] font-bold tracking-wider text-sky-700 uppercase">Priority 02</div>
+                  <div class="font-bold text-navy-900 mt-1 text-sm">照護系統套組</div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">發展<strong>成人大尺寸濕巾、免沖洗皮膚照護</strong>與<strong>看護墊</strong>交叉套組，回應 IAD 照護指引。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-100/80 border border-slate-200">
+                  <div class="text-[11px] font-bold tracking-wider text-slate-600 uppercase">Priority 03</div>
+                  <div class="font-bold text-navy-900 mt-1 text-sm">黏貼式效率升級</div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">不建議盲目擴充一般型黏貼式產能，應聚焦<strong>材料效率、防漏與透氣升級</strong>。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 市場規模雙圖表區 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- 2027 三情境零售規模 -->
+            <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-card p-6 flex flex-col">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-bold text-navy-900 text-base">2027年台灣終端零售市場三情境推估</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Bottom-Up 模型（含吸收用品、看護墊與成人照護濕巾，單位：新台幣億元）</p>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">2027模型情境</span>
+              </div>
+              <div class="relative h-64 w-full flex-1">
+                <canvas id="chart-scenarios"></canvas>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="p-2 rounded bg-slate-50">
+                  <div class="text-slate-500">保守情境</div>
+                  <div class="font-bold text-navy-900 text-sm tabular-nums mt-0.5">NT$ 67.3億</div>
+                </div>
+                <div class="p-2 rounded bg-teal-50 border border-teal-200">
+                  <div class="text-teal-700 font-semibold">基準中位數 ★</div>
+                  <div class="font-bold text-teal-800 text-sm tabular-nums mt-0.5">NT$ 83.5億</div>
+                </div>
+                <div class="p-2 rounded bg-slate-50">
+                  <div class="text-slate-500">樂觀情境</div>
+                  <div class="font-bold text-navy-900 text-sm tabular-nums mt-0.5">NT$ 106.5億</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2027 基準品類結構 -->
+            <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-card p-6 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-bold text-navy-900 text-base">2027基準情境品類拆解</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">基準總額 NT$ 83.5億元（模型切分，非公開市占）</p>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">模型切分</span>
+              </div>
+              <div class="relative h-56 w-full">
+                <canvas id="chart-category-mix"></canvas>
+              </div>
+              <div class="mt-4 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-navy-900"></span>核心吸收型用品（黏貼/褲型/尿片/輕失禁）</span>
+                  <span class="font-semibold tabular-nums">NT$ 73.6億 (88.1%)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-teal-600"></span>拋棄式看護墊</span>
+                  <span class="font-semibold tabular-nums">NT$ 7.7億 (9.2%)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-gold-500"></span>成人專用照護濕巾</span>
+                  <span class="font-semibold tabular-nums">NT$ 2.0億 (2.4%)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>可重複使用看護墊</span>
+                  <span class="font-semibold tabular-nums">NT$ 0.25億 (0.3%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 互動工具：2027 Bottom-Up 敏感度模擬器 -->
+          <div id="simulator-card" class="bg-white rounded-xl border-2 border-navy-900/15 shadow-card overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-teal-600/30 border border-teal-400/40 flex items-center justify-center">
+                  <i data-lucide="calculator" class="w-4 h-4 text-teal-300"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base">互動式 2027 市場規模敏感度試算器</h3>
+                  <p class="text-[11px] text-slate-300">依據報告敏感度分析：滲透率、日均片數或零售單價任一項變動 ±10%，核心吸收市場即近等比例變動</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="applyPresetScenario('conservative')" class="px-2.5 py-1 rounded text-xs bg-white/10 hover:bg-white/20 transition">套用保守</button>
+                <button onclick="applyPresetScenario('base')" class="px-2.5 py-1 rounded text-xs bg-teal-600 hover:bg-teal-500 font-medium transition">重置基準</button>
+                <button onclick="applyPresetScenario('optimistic')" class="px-2.5 py-1 rounded text-xs bg-white/10 hover:bg-white/20 transition">套用樂觀</button>
+              </div>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <!-- 三大參數拉桿 -->
+              <div class="lg:col-span-7 space-y-5">
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                    <label for="slider-penetration" class="font-semibold text-navy-900">1. 吸收用品實際滲透人口變動</label>
+                    <span id="val-penetration" class="font-mono font-bold text-teal-700">0% (基準)</span>
+                  </div>
+                  <input id="slider-penetration" type="range" min="-20" max="25" step="1" value="0" class="w-full consulting-slider" />
+                  <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                    <span>-20% (滲透偏低)</span><span>基準 (0%)</span><span>+25% (輕失禁去污名化加速)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                    <label for="slider-frequency" class="font-semibold text-navy-900">2. 平均每日耗用片數變動</label>
+                    <span id="val-frequency" class="font-mono font-bold text-teal-700">0% (基準)</span>
+                  </div>
+                  <input id="slider-frequency" type="range" min="-15" max="15" step="1" value="0" class="w-full consulting-slider" />
+                  <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                    <span>-15% (如廁復健/減少換片)</span><span>基準 (0%)</span><span>+15% (頻繁更換/IAD皮膚防護)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                    <label for="slider-price" class="font-semibold text-navy-900">3. 平均零售單價 (ASP) 變動</label>
+                    <span id="val-price" class="font-mono font-bold text-teal-700">0% (基準)</span>
+                  </div>
+                  <input id="slider-price" type="range" min="-15" max="20" step="1" value="0" class="w-full consulting-slider" />
+                  <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                    <span>-15% (低價黏貼式價格戰)</span><span>基準 (0%)</span><span>+20% (薄型褲型/高端升級)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 即時試算輸出面板 -->
+              <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">模擬 2027 零售總額</span>
+                  <span id="sim-zone-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800">基準中位區間</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-sm font-medium text-slate-500">NT$</span>
+                  <span id="sim-total" class="text-4xl font-bold text-navy-900 tabular-nums">83.5</span>
+                  <span class="text-base font-semibold text-navy-700">億元</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200 text-xs">
+                  <div>
+                    <div class="text-slate-500">核心吸收型用品</div>
+                    <div id="sim-core" class="font-bold text-navy-900 text-sm tabular-nums mt-0.5">NT$ 73.6億</div>
+                  </div>
+                  <div>
+                    <div class="text-slate-500">相鄰品類 (墊/濕巾)</div>
+                    <div id="sim-adjacent" class="font-bold text-navy-900 text-sm tabular-nums mt-0.5">NT$ 9.95億</div>
+                  </div>
+                </div>
+                <div class="text-xs flex items-center justify-between pt-2 border-t border-slate-200">
+                  <span class="text-slate-500">相對基準 (83.5億) 變動</span>
+                  <span id="sim-delta" class="font-mono font-bold text-slate-700">0.0% (NT$ 0.0億)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 2: 需求基本盤與六大場景分流 -->
+        <!-- ================================================================ -->
+        <section id="sec-demand" class="scroll-mt-20 space-y-6">
+          <div>
+            <div class="section-eyebrow">Section 02 — Demand Fundamentals</div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1.5">
+              需求基本盤：人口結構、長照現實與使用場景分流
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- 高齡人口趨勢圖 -->
+            <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-card p-6">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-bold text-navy-900 text-base">台灣 65 歲以上高齡人口與占比演變</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">未來十年總人口自 2,319.1 萬降至 2,197.2 萬，高齡潛在客群卻逆勢擴大</p>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">國發會 2026 版</span>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="chart-demographics"></canvas>
+              </div>
+              <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">
+                *註：2025年(467.3萬, 20.06%)為年底實績；2026年(485.8萬, 20.9%)與2035年(629.9萬, 28.7%)為國發會2026年版公開推估；2027年(504.2萬)係採用國發會前一期逐年推估表作為近端參照基準。
+              </p>
+            </div>
+
+            <!-- 長照實況與機構認知落差 -->
+            <div class="lg:col-span-5 space-y-5">
+              <!-- 長照服務分布 -->
+              <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-bold text-navy-900 text-sm">2025年台灣長照服務使用結構</h3>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">衛福部實績</span>
+                </div>
+                <div class="flex items-baseline justify-between mb-2">
+                  <span class="text-xs text-slate-500">給付與支付實際使用者</span>
+                  <span class="text-xl font-bold text-navy-900 tabular-nums">617,375 人</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
+                  <div class="bg-teal-600 h-full" style="width: 64.9%;" title="居家服務 400,764人"></div>
+                  <div class="bg-navy-700 h-full" style="width: 35.1%;" title="其他長照給付與服務"></div>
+                </div>
+                <div class="flex justify-between text-xs mt-2">
+                  <span class="flex items-center gap-1.5 text-teal-800 font-medium">
+                    <span class="w-2 h-2 rounded-full bg-teal-600"></span>居家服務：400,764人 (64.9%)
+                  </span>
+                  <span class="text-slate-500">其餘項目：35.1%</span>
+                </div>
+                <p class="mt-2.5 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg">
+                  <strong>策略意涵：</strong>需求場域絕非僅限於住宿式機構，「居家照護」已成為與機構同等核心的採購戰場。
+                </p>
+              </div>
+
+              <!-- 機構失禁率 vs 紙尿褲使用率落差 -->
+              <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-bold text-navy-900 text-sm">機構端「預防性包尿布」現象</h3>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">台灣橫斷研究樣本</span>
+                </div>
+                <div class="space-y-3">
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="text-slate-600">醫學確診失禁盛行率</span>
+                      <span class="font-bold text-navy-900 tabular-nums">40.0%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                      <div class="bg-navy-700 h-full rounded-full" style="width: 40%;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="text-slate-600">實際紙尿褲使用率</span>
+                      <span class="font-bold text-rose-700 tabular-nums">78.9% (+38.9pp)</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                      <div class="bg-rose-600 h-full rounded-full" style="width: 78.9%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+                  人力配置與便利性大幅影響機構耗材使用（樣本不宜直接外推全台）；同時社區高齡失禁盛行率研究區間為 <strong>22%～29.8%</strong>（60+女性達29.8%），不能直接等同購買率。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mermaid 流程圖 1：需求轉化與六大場景分流 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-semibold">Mermaid 圖 01</span>
+                <h3 class="font-bold text-navy-900 text-sm sm:text-base">需求四層轉化漏斗、決策三角與六大產品場景分流</h3>
+              </div>
+              <button onclick="openMermaidModal('mermaid-demand', '需求四層轉化漏斗、決策三角與六大產品場景分流')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-teal-700 text-white text-xs font-medium transition shadow-sm">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                點擊放大檢視 / 縮放平移
+              </button>
+            </div>
+            <div id="mermaid-demand" onclick="openMermaidModal('mermaid-demand', '需求四層轉化漏斗、決策三角與六大產品場景分流')" class="mermaid-viewport p-5 min-h-[260px]" title="點擊開啟全螢幕放大檢視">
+              <pre class="mermaid">
+flowchart LR
+  subgraph L1["第一層：高齡人口與失禁漏斗"]
+    A["65歲+高齡基準<br/>2026: 485.8萬 / 2027參照: 504萬"] --> B["有失禁症狀<br/>研究盛行區間 22% ~ 29.8%"]
+    B --> C["需要吸收型用品<br/>含65歲以下失能/術後"]
+    C --> D["實際購買與每日使用<br/>依活動力與失禁程度分級"]
+  end
+
+  subgraph L2["關鍵差異：決策三角分離"]
+    R1["終端使用者<br/>長者 / 輕失禁族群<br/>痛點：尊嚴、舒適、防悶"]
+    R2["主要付費者<br/>子女 / 配偶 / 家庭<br/>痛點：長期總支出、便利採購"]
+    R3["實際選品者<br/>照服員 / 外籍看護 / 機構採購<br/>痛點：換片工時、漏尿清理"]
+  end
+
+  subgraph L3["2027 六大核心產品分流場景"]
+    S1["1. 自主活動型褲型<br/>薄型拉拉褲 / 復健褲"]
+    S2["2. 男女分流輕失禁<br/>20~130cc 隱形護墊/吸水棉"]
+    S3["3. 高吸收黏貼式<br/>居家臥床 / 機構重度"]
+    S4["4. 兩件式替換系統<br/>外褲 + 替換尿片降成本"]
+    S5["5. 臥床看護墊<br/>拋棄式 60x90cm / 可洗中單"]
+    S6["6. 清潔與 IAD 皮膚照護<br/>成人大尺寸濕巾 / 免沖洗潔膚"]
+  end
+
+  D --> R1
+  D --> R2
+  D --> R3
+  R1 --> S1
+  R1 --> S2
+  R2 --> S4
+  R3 --> S3
+  R3 --> S5
+  R3 --> S6
+
+  classDef navy fill:#0F1B2E,stroke:#0F1B2E,color:#FFFFFF,rx:6,ry:6
+  classDef teal fill:#0D9488,stroke:#0F766E,color:#FFFFFF,rx:6,ry:6
+  classDef gold fill:#FEF3C7,stroke:#C59B27,color:#78350F,rx:6,ry:6
+  classDef card fill:#FFFFFF,stroke:#94A3B8,color:#0F1B2E,rx:6,ry:6
+
+  class A,B,C,D navy
+  class R1,R2,R3 gold
+  class S1,S2,S4,S6 teal
+  class S3,S5 card
+              </pre>
+            </div>
+            <div class="px-5 py-2.5 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+              <span>提示：若流程圖字體偏小，可直接點擊圖面或右上角按鈕開啟高解析度向量縮放檢視器。</span>
+              <span class="hidden sm:inline font-mono">SVG Vector Zoomable</span>
+            </div>
+          </div>
+
+          <!-- 七大使用場景互動篩選表 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-navy-900 text-base">台灣成人失禁七大使用場景與 2027 機會評級</h3>
+                <p class="text-xs text-slate-500 mt-0.5">點擊下方標籤篩選不同成長潛力場景</p>
+              </div>
+              <div id="scenario-filters" class="flex flex-wrap gap-1.5 text-xs">
+                <button data-filter="all" class="scenario-filter-btn px-3 py-1.5 rounded-full bg-navy-900 text-white font-medium transition">全部 (7)</button>
+                <button data-filter="high" class="scenario-filter-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium transition">高成長 / 高附加價值</button>
+                <button data-filter="stable" class="scenario-filter-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium transition">穩定基本盤</button>
+                <button data-filter="volume" class="scenario-filter-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium transition">高量低毛利</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-500 uppercase tracking-wider">
+                    <th class="py-3.5 px-5 font-semibold">使用場景</th>
+                    <th class="py-3.5 px-5 font-semibold">優先產品配置</th>
+                    <th class="py-3.5 px-5 font-semibold">核心購買驅動理由</th>
+                    <th class="py-3.5 px-5 font-semibold text-right">2027 機會評級</th>
+                  </tr>
+                </thead>
+                <tbody id="scenario-table-body" class="divide-y divide-slate-100">
+                  <!-- JS 渲染 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 3: 市場量能、價格分層與通路結構 -->
+        <!-- ================================================================ -->
+        <section id="sec-market" class="scroll-mt-20 space-y-6">
+          <div>
+            <div class="section-eyebrow">Section 03 — Volume, Pricing &amp; Channels</div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1.5">
+              產業銷售量代理指標、SKU 單價分層與全通路結構
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- 產業銷售量趨勢 (2018-2026) -->
+            <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 shadow-card p-6 flex flex-col">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-bold text-navy-900 text-base">成人紙尿褲產業銷售量趨勢 (2018–2026)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">含內外銷產業出貨口徑，證明產業並非因超高齡化自動雙位數成長</p>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-800 border border-sky-200">實績＋反推</span>
+              </div>
+              <div class="relative h-64 w-full flex-1">
+                <canvas id="chart-industry-volume"></canvas>
+              </div>
+              <div class="mt-4 p-3 rounded-lg bg-slate-50 text-xs text-slate-600 leading-relaxed">
+                <strong>數據口徑解讀：</strong>2018–2023為台灣區造紙公會/大樹年報資料（5.45～5.84億片）；2024明顯回升；2025（~6.21億片）依富堡2026年預估 <strong>6.38億片（年增2.7%）</strong>反推。薄型化、兩件式與復健如廁皆會改變總片數曲線。
+              </div>
+            </div>
+
+            <!-- 公開通路單位價格基準 (可切換吸收品/濕巾) -->
+            <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 shadow-card p-6 flex flex-col">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-bold text-navy-900 text-base">2026年12月公開電商單位成本基準</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">按功能分群換算單片/單張促銷箱購價（不含運費與點數）</p>
+                </div>
+                <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs">
+                  <button id="btn-price-absorbent" onclick="switchPriceChart('absorbent')" class="px-2.5 py-1 rounded-md bg-white text-navy-900 font-semibold shadow-sm transition">吸收品/墊 (NT$/片)</button>
+                  <button id="btn-price-wipes" onclick="switchPriceChart('wipes')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-navy-900 transition">成人濕巾 (NT$/張)</button>
+                </div>
+              </div>
+              <div class="relative h-64 w-full flex-1">
+                <canvas id="chart-pricing"></canvas>
+              </div>
+              <div id="pricing-insight-box" class="mt-4 p-3 rounded-lg bg-teal-50/70 border border-teal-200/70 text-xs text-teal-900 leading-relaxed">
+                <strong>兩件式經濟性驗證：</strong>來復易褲型用尿片單價僅 <strong>NT$ 6.76/片</strong>，遠低於日系高吸收黏貼式（NT$ 32.1/片，價差近 4.7 倍），證實「外褲不每次換、內墊單獨換」具備顯著成本優勢。
+              </div>
+            </div>
+          </div>
+
+          <!-- 通路結構與 B2B 採購觀察 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+              <div class="w-9 h-9 rounded-lg bg-navy-900/10 text-navy-900 flex items-center justify-center mb-3">
+                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              </div>
+              <h4 class="font-bold text-navy-900 text-sm">電商全通路（箱購與訂閱核心）</h4>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                momo、PChome 24h、蝦皮、東森、Yahoo、friDay 均已成標準戰場。消費者高度偏好箱購配送免搬運，適合經營<strong>日夜搭配組、兩件式套組與 90 日周期購</strong>。
+              </p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+              <div class="w-9 h-9 rounded-lg bg-teal-600/15 text-teal-700 flex items-center justify-center mb-3">
+                <i data-lucide="cross" class="w-4 h-4"></i>
+              </div>
+              <h4 class="font-bold text-navy-900 text-sm">藥局與專業醫材（選品教育門戶）</h4>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                杏一、維康、大樹、屈臣氏等實體連鎖為「首次照護選品」關鍵接觸點。以維康為例，公開陳列即橫跨 TENA、Dr.P、Lifree、Attento、Plenitud、SunMate 與 FeelFree。
+              </p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+              <div class="w-9 h-9 rounded-lg bg-gold-500/20 text-amber-800 flex items-center justify-center mb-3">
+                <i data-lucide="building-2" class="w-4 h-4"></i>
+              </div>
+              <h4 class="font-bold text-navy-900 text-sm">醫院、機構與政府標案（B2B 耗材包）</h4>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                採專案合約價運作。實證案例：<strong>衛福部東區老人之家 114 年度紙尿褲決標 NT$ 406,559（康那香得標）</strong>。醫院捐贈與採購多以「尿褲＋尿片＋看護墊＋濕巾」完整耗材包呈現。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 4: 品牌競爭格局與供應鏈解構 -->
+        <!-- ================================================================ -->
+        <section id="sec-competition" class="scroll-mt-20 space-y-6">
+          <div>
+            <div class="section-eyebrow">Section 04 — Competitive Landscape</div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1.5">
+              品牌競爭矩陣、16大品牌盤點與四層供應解構
+            </h2>
+          </div>
+
+          <!-- 8 大核心品牌產品線覆蓋矩陣 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-navy-900 text-base">核心品牌產品線覆蓋矩陣（研究判讀）</h3>
+                <p class="text-xs text-slate-500 mt-0.5">圓點代表公開通路可驗證產品線覆蓋完整度，<strong>並非</strong>市占率或銷售排名</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-slate-600">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-navy-900 inline-block"></span>核心完整覆蓋</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-teal-500/60 border border-teal-700 inline-block"></span>部分/精選品項</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-200 inline-block"></span>未見核心布局</span>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+                    <th class="py-3.5 px-5 text-left font-semibold">品牌 / 體系</th>
+                    <th class="py-3.5 px-3 text-center font-semibold">男女輕失禁</th>
+                    <th class="py-3.5 px-3 text-center font-semibold">褲型 / 復健褲</th>
+                    <th class="py-3.5 px-3 text-center font-semibold">黏貼式</th>
+                    <th class="py-3.5 px-3 text-center font-semibold">替換式尿片</th>
+                    <th class="py-3.5 px-3 text-center font-semibold">看護墊</th>
+                    <th class="py-3.5 px-3 text-center font-semibold">成人照護濕巾/皮膚</th>
+                    <th class="py-3.5 px-5 text-left font-semibold hidden md:table-cell">產品架構特色</th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-table-body" class="divide-y divide-slate-100">
+                  <!-- JS 渲染 -->
+                </tbody>
+              </table>
+            </div>
+            <div class="px-5 py-3 bg-amber-50/60 border-t border-amber-100 text-xs text-amber-900 flex items-start gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+              <span><strong>市占揭露邊界：</strong>目前公開較明確的單一數據為富堡 2023 年報引用 Nielsen 估計其成人紙尿褲系列市占約 <strong>12%</strong>（口徑與年份限制，不得直接代表 2026/2027 全市場）。其他品牌因缺乏同口徑實績，本研究不製造主觀排名。</span>
+            </div>
+          </div>
+
+          <!-- 16大公開可驗證品牌互動檢索表 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-navy-900 text-base">公開通路可驗證品牌總覽（共 16 個品牌/家族）</h3>
+                <p class="text-xs text-slate-500 mt-0.5">依品牌所有權去重；無法證實製造者時明確標示「待確認」</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="relative">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input id="brand-search" type="text" placeholder="搜尋品牌、集團或定位..." class="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-teal-600 w-48 sm:w-56" />
+                </div>
+                <select id="brand-group-filter" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-teal-600">
+                  <option value="all">全部陣營</option>
+                  <option value="intl">國際/日系品牌</option>
+                  <option value="tw-mfg">台灣製造商自有品牌</option>
+                  <option value="channel">通路/醫材/相鄰品牌</option>
+                </select>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 text-xs text-slate-500 uppercase z-10">
+                  <tr>
+                    <th class="py-3 px-5 font-semibold">品牌 / 家族</th>
+                    <th class="py-3 px-4 font-semibold">品牌 / 公司關係</th>
+                    <th class="py-3 px-4 font-semibold">已查證主要品類</th>
+                    <th class="py-3 px-5 font-semibold">市場定位判讀</th>
+                  </tr>
+                </thead>
+                <tbody id="brands-directory-body" class="divide-y divide-slate-100">
+                  <!-- JS 渲染 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Mermaid 流程圖 2：四層供應鏈與 OEM/ODM 價值解構 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-semibold">Mermaid 圖 02</span>
+                <h3 class="font-bold text-navy-900 text-sm sm:text-base">台灣市場「品牌數 ≠ 工廠數」四層供應鏈解構架構</h3>
+              </div>
+              <button onclick="openMermaidModal('mermaid-supply', '台灣市場四層供應鏈解構與 OEM/ODM 結構')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-teal-700 text-white text-xs font-medium transition shadow-sm">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                點擊放大檢視 / 縮放平移
+              </button>
+            </div>
+            <div id="mermaid-supply" onclick="openMermaidModal('mermaid-supply', '台灣市場四層供應鏈解構與 OEM/ODM 結構')" class="mermaid-viewport p-5 min-h-[240px]" title="點擊開啟全螢幕放大檢視">
+              <pre class="mermaid">
+flowchart LR
+  subgraph T1["第一層：品牌所有權"]
+    B1["跨國衛生巨頭<br/>Essity / Unicharm / Daio / K-C"]
+    B2["台灣本土製造集團<br/>富堡 / 康那香 / 泰陞 / 維達"]
+    B3["區域醫材與通路品牌<br/>樂爾寶 / 包寧安 / 安加適等"]
+  end
+
+  subgraph T2["第二層：配方與規格設計權"]
+    D1["情境分級與薄型高SAP研發<br/>導流層 / 透氣微環境設計"]
+    D2["ODM 客製化規格設計<br/>依通路價帶與機構標規調整"]
+  end
+
+  subgraph T3["第三層：實際製造與進口"]
+    M1["海外工廠原裝進口<br/>日本 / 歐洲 / 東南亞產線"]
+    M2["台灣及跨國 OBM/OEM/ODM 廠<br/>如富堡、泰陞同時具代工與自有品牌"]
+    M3["製造關係待逐SKU核實<br/>不依包裝外觀臆測工廠"]
+  end
+
+  subgraph T4["第四層：全通路終端觸達"]
+    C1["專業醫材與連鎖藥局<br/>維康 / 杏一 / 大樹 / 屈臣氏"]
+    C2["大型電商平台箱購<br/>momo / PChome / 蝦皮"]
+    C3["機構與醫院 B2B 標案<br/>長照中心 / 醫院完整耗材包"]
+  end
+
+  B1 --> D1 --> M1 --> C1
+  M1 --> C2
+  B2 --> D1
+  B2 --> D2 --> M2 --> C1
+  M2 --> C2
+  M2 --> C3
+  B3 --> D2
+  D2 --> M3 --> C2
+  M3 --> C3
+
+  classDef dark fill:#0F1B2E,stroke:#0F1B2E,color:#FFFFFF
+  classDef mid fill:#1E3A5F,stroke:#1E3A5F,color:#FFFFFF
+  classDef teal fill:#0D9488,stroke:#0F766E,color:#FFFFFF
+  classDef warn fill:#FFF1F2,stroke:#BE123C,color:#881337
+
+  class B1,B2,B3 dark
+  class D1,D2 mid
+  class M1,M2,C1,C2,C3 teal
+  class M3 warn
+              </pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 5: 產品技術、IAD 照護、法規紅線與永續 -->
+        <!-- ================================================================ -->
+        <section id="sec-tech" class="scroll-mt-20 space-y-6">
+          <div>
+            <div class="section-eyebrow">Section 05 — Technical, Clinical &amp; Regulatory</div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1.5">
+              產品技術演進、CNS 國家標準、法規紅線與 IAD 臨床照護
+            </h2>
+          </div>
+
+          <!-- CNS 13073 量化指標儀表板 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 class="font-bold text-navy-900 text-base">CNS 13073 成人紙尿褲國家標準參考基準（一般型）</h3>
+                <p class="text-xs text-slate-500 mt-0.5">提供可比較的基礎物理與安全測試框架；不可將「符合 CNS」誤導宣稱為「政府醫材認證」</p>
+              </div>
+              <span class="px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">標檢局標準規範</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-center">
+                <div class="text-[11px] text-slate-500">酸鹼值 pH</div>
+                <div class="text-lg font-bold text-navy-900 tabular-nums mt-1">4.0–8.7</div>
+                <div class="text-[10px] text-teal-700 mt-0.5">親膚安全範圍</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-center">
+                <div class="text-[11px] text-slate-500">縱向施尿量</div>
+                <div class="text-lg font-bold text-navy-900 tabular-nums mt-1">≥ 500 mL</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">一般型基準</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-center">
+                <div class="text-[11px] text-slate-500">液體保留量</div>
+                <div class="text-lg font-bold text-navy-900 tabular-nums mt-1">≥ 400 g</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">SAP 鎖水表現</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-center">
+                <div class="text-[11px] text-slate-500">表面回滲量</div>
+                <div class="text-lg font-bold text-teal-700 tabular-nums mt-1">≤ 30 g</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">表面乾爽關鍵</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-center">
+                <div class="text-[11px] text-slate-500">外漏量上限</div>
+                <div class="text-lg font-bold text-teal-700 tabular-nums mt-1">≤ 1.5 g</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">立體防漏表現</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-center">
+                <div class="text-[11px] text-slate-500">甲醛萃出量</div>
+                <div class="text-lg font-bold text-navy-900 tabular-nums mt-1">≤ 75 µg/g</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">化學安全上限</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-center col-span-2 sm:col-span-1">
+                <div class="text-[11px] text-slate-500">可遷移螢光劑</div>
+                <div class="text-lg font-bold text-emerald-700 mt-1">不得檢出</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">零容忍標準</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 法規紅線 + 智慧感測/永續/補助 三欄卡片 -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 三大高風險法規紅線 -->
+            <div class="bg-white rounded-xl border border-rose-200 shadow-card p-5">
+              <div class="flex items-center gap-2 text-rose-700 font-bold text-sm mb-3">
+                <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                行銷與法規三大高風險紅線
+              </div>
+              <ul class="space-y-3 text-xs text-slate-700 leading-relaxed">
+                <li class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-100">
+                  <strong class="text-rose-900 block mb-0.5">1. 一般商品誤稱醫療器材</strong>
+                  非嬰兒/化粧品/醫療用濕巾（標檢局以 CNS 8157 抽驗）及一般紙尿褲，不可因在醫院販售即暗示具醫材認證。
+                </li>
+                <li class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-100">
+                  <strong class="text-rose-900 block mb-0.5">2. 跨品牌「幾次吸收」不當對比</strong>
+                  如品牌以每次 150mL 測「5回」，若液量、姿勢、加液間隔與終點不同，不得直接與他牌「6次」做比較廣告。
+                </li>
+                <li class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-100">
+                  <strong class="text-rose-900 block mb-0.5">3. 過度抗菌/皮膚療效宣稱</strong>
+                  商業誘惑高但法規風險極高，未具完整科學驗證證據前嚴禁逾越範圍。
+                </li>
+              </ul>
+            </div>
+
+            <!-- 智慧尿濕感測 & 永續三層 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center gap-2 text-navy-900 font-bold text-sm mb-2">
+                  <i data-lucide="cpu" class="w-4 h-4 text-teal-600"></i>
+                  智慧排泄管理：2027 定位於 B2B 效率工具
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  電容式與柔性感測器已驗證可偵測尿濕與估算尿量，台灣輔具平台亦見紅外線自動抽吸清洗烘乾機。2027 商業價值在於<strong>降低夜班無效巡檢與過早換片浪費</strong>，先做機構 Pilot，不宜重資本投入零售量產。
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100">
+                <div class="flex items-center gap-2 text-navy-900 font-bold text-sm mb-2">
+                  <i data-lucide="leaf" class="w-4 h-4 text-emerald-600"></i>
+                  ESG 永續三層務實路徑
+                </div>
+                <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside">
+                  <li><strong>材料減量：</strong>薄型高 SAP 芯體＋兩件式減少整件丟棄。</li>
+                  <li><strong>物流減碳：</strong>壓縮包材與高密度紙箱棧板效率。</li>
+                  <li><strong>可洗補充：</strong>防水可洗中單（如白十字/日和），須納入水電、洗滌感控與人力作全生命週期評估。</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- 政府補助現實檢核 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-navy-900 font-bold text-sm mb-2">
+                  <i data-lucide="landmark" class="w-4 h-4 text-gold-600"></i>
+                  政府耗材補助現實查核
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  目前成人失禁耗材屬<strong>地方性、資格型補助</strong>，絕不可在行銷文宣中宣稱「全國長照個案皆有紙尿褲給付」。
+                </p>
+                <div class="space-y-2 text-xs">
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-navy-900">金門縣範例：</span>
+                    <span class="text-slate-600">補助涵蓋成人片型紙尿褲、紙尿片與看護墊，並設有每月數量上限。</span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-navy-900">新竹縣範例：</span>
+                    <span class="text-slate-600">針對符合身障與經濟條件、經醫療確認失禁者提供耗材補助。</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-amber-800 bg-amber-50/70 p-2.5 rounded-lg">
+                <strong>合規建議：</strong>品牌若推動「補助適用」導購，必須建立逐縣市、逐年度法規核實機制。
+              </div>
+            </div>
+          </div>
+
+          <!-- Mermaid 流程圖 3：IAD 照護閉環與每次照護總成本 TCO 對比 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-semibold">Mermaid 圖 03</span>
+                <h3 class="font-bold text-navy-900 text-sm sm:text-base">臺北榮總 IAD 皮膚照護邏輯 vs.「每次照護總成本 (TCO)」經濟模型</h3>
+              </div>
+              <button onclick="openMermaidModal('mermaid-iad', '臨床 IAD 皮膚照護閉環與每次照護總成本 (TCO) 比較流程')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-teal-700 text-white text-xs font-medium transition shadow-sm">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                點擊放大檢視 / 縮放平移
+              </button>
+            </div>
+            <div id="mermaid-iad" onclick="openMermaidModal('mermaid-iad', '臨床 IAD 皮膚照護閉環與每次照護總成本 (TCO) 比較流程')" class="mermaid-viewport p-5 min-h-[250px]" title="點擊開啟全螢幕放大檢視">
+              <pre class="mermaid">
+flowchart TB
+  START["機構與居家排泄照護採購決策起點"]
+
+  START --> BAD["舊思維：單片最低價 / 盲目堆高厚重名目吸收量"]
+  START --> GOOD["2027 新典範：每次照護總成本 (TCO) + IAD 系統照護"]
+
+  subgraph P1["隱性成本惡性循環"]
+    BAD --> B1["高回滲 / 透氣不足 / 側漏發生"]
+    B1 --> B2["多換一片紙尿褲 + 更換整套床單 + 額外濕巾"]
+    B2 --> B3["皮膚長時間濕悶摩擦 → IAD 失禁性皮膚炎風險升"]
+    B3 --> B4["結果：總耗材支出更高 + 照服員工時暴增"]
+  end
+
+  subgraph P2["臨床指引整合照護系統 (參考臺北榮總 IAD 指引)"]
+    GOOD --> G1["1. 吸收與透氣分級<br/>薄型高SAP + 透氣側翼 / 臥床適度用看護墊通風"]
+    G1 --> G2["2. 低摩擦清潔步驟<br/>免沖洗潔膚液 + 成人大尺寸濕巾『按壓式』清潔"]
+    G2 --> G3["3. 皮膚屏障與兩件式<br/>內墊獨立更換 + 智慧感測減少無效夜班巡檢"]
+    G3 --> G4["結果：漏尿率降 + 床單更換率降 + IAD 發生率降<br/>= 每住民每日總照護成本最佳化"]
+  end
+
+  classDef root fill:#0F1B2E,stroke:#0F1B2E,color:#FFFFFF
+  classDef bad fill:#FFF1F2,stroke:#BE123C,color:#881337
+  classDef good fill:#F0FDFA,stroke:#0D9488,color:#134E4A
+  classDef win fill:#0D9488,stroke:#0F766E,color:#FFFFFF
+
+  class START root
+  class BAD,B1,B2,B3,B4 bad
+  class GOOD,G1,G2,G3 good
+  class G4 win
+              </pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 6: 2027 策略藍圖、機會風險矩陣與分季計畫 -->
+        <!-- ================================================================ -->
+        <section id="sec-strategy" class="scroll-mt-20 space-y-6">
+          <div>
+            <div class="section-eyebrow">Section 06 — 2027 Strategic Roadmap</div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1.5">
+              2027 機會/風險矩陣、三層產品組合與分季執行藍圖
+            </h2>
+          </div>
+
+          <!-- 機會 vs 執行風險互動矩陣圖 + 對應清單 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-card p-6 flex flex-col">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-bold text-navy-900 text-base">2027 策略項目：市場吸引力 vs. 執行風險矩陣</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">懸停氣泡檢視策略定位；左上象限為 2027 首選投資區</p>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-navy-900/10 text-navy-900">10 項關鍵機會評估</span>
+              </div>
+              <div class="relative h-80 w-full flex-1">
+                <canvas id="chart-opportunity-matrix"></canvas>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-4 text-[11px] text-slate-600 pt-3 border-t border-slate-100">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>A級優先投資</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-navy-700"></span>B級套組與規模補充</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>中長期 Pilot 佈局</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>高風險警戒/避免紅海</span>
+              </div>
+            </div>
+
+            <!-- 三層產品組合與通路定價策略 -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+                <h3 class="font-bold text-navy-900 text-sm mb-3 flex items-center gap-2">
+                  <i data-lucide="layers" class="w-4 h-4 text-teal-600"></i>
+                  台灣製造商 2027 三層新品資源配置
+                </h3>
+                <div class="space-y-2.5 text-xs">
+                  <div class="p-3 rounded-lg bg-teal-50/80 border-l-4 border-teal-600">
+                    <div class="font-bold text-teal-900">A級 核心成長（搶占升級與滲透）</div>
+                    <p class="text-slate-700 mt-1">薄型活動褲型、女性生活化輕失禁、男性術後護墊、長效高吸收夜用尿片。</p>
+                  </div>
+                  <div class="p-3 rounded-lg bg-sky-50/80 border-l-4 border-sky-600">
+                    <div class="font-bold text-sky-900">B級 完整照護（拉升客單與交叉購）</div>
+                    <p class="text-slate-700 mt-1">成人專用 ≥20×20cm 大尺寸濕巾、60×90cm 看護墊、免沖洗潔膚/皮膚屏障合作品。</p>
+                  </div>
+                  <div class="p-3 rounded-lg bg-slate-50 border-l-4 border-slate-400">
+                    <div class="font-bold text-slate-800">C級 效率防守（拒絕低價擴產）</div>
+                    <p class="text-slate-600 mt-1">既有一般型黏貼式專注於材料效率、透氣度與防漏改良，而非繼續無效堆厚吸收體。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+                <h3 class="font-bold text-navy-900 text-sm mb-3 flex items-center gap-2">
+                  <i data-lucide="tag" class="w-4 h-4 text-gold-600"></i>
+                  Good-Better-Best 分層定價架構
+                </h3>
+                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-slate-700">GOOD</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">機構基本款</div>
+                    <div class="text-[11px] text-navy-900 font-medium mt-1.5">每有效吸收mL與總成本最低</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200">
+                    <div class="font-bold text-sky-800">BETTER</div>
+                    <div class="text-[11px] text-sky-600 mt-0.5">居家中階款</div>
+                    <div class="text-[11px] text-navy-900 font-medium mt-1.5">強調透氣、防漏與夜間長效</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200">
+                    <div class="font-bold text-amber-800">BEST</div>
+                    <div class="text-[11px] text-amber-700 mt-0.5">自主/輕失禁</div>
+                    <div class="text-[11px] text-navy-900 font-medium mt-1.5">高單價換超薄、安靜、像內褲</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mermaid 流程圖 4：2027 Q1–Q4 Stage-Gate 執行與產能決策藍圖 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-semibold">Mermaid 圖 04</span>
+                <h3 class="font-bold text-navy-900 text-sm sm:text-base">2027年 Q1–Q4 Stage-Gate 推進路徑與產能投資決策樹</h3>
+              </div>
+              <button onclick="openMermaidModal('mermaid-roadmap', '2027年 Q1–Q4 Stage-Gate 推進路徑與產能投資決策樹')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-teal-700 text-white text-xs font-medium transition shadow-sm">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                點擊放大檢視 / 縮放平移
+              </button>
+            </div>
+            <div id="mermaid-roadmap" onclick="openMermaidModal('mermaid-roadmap', '2027年 Q1–Q4 Stage-Gate 推進路徑與產能投資決策樹')" class="mermaid-viewport p-5 min-h-[250px]" title="點擊開啟全螢幕放大檢視">
+              <pre class="mermaid">
+flowchart LR
+  Q1["2027 Q1：基準建庫與實測<br/>• 全市場 SKU 與通路價格庫<br/>• 統一測法實測回滲/側漏/透氣<br/>• 三類客群質化深訪"]
+  --> Q2["2027 Q2：場域小規模 Pilot<br/>• 優先驗證：薄型褲/夜用尿片/濕巾<br/>• 機構實測工時、漏尿與IAD事件<br/>• 零售檢驗首購轉換與二購率"]
+  --> GATE{"Q3 Stage-Gate<br/>場域驗證結果檢核"}
+
+  GATE -->|"薄型/褲型零售驗證成立"| Q3A["Q3 投資路徑 A：產品升級設備<br/>彈性腰圍 / 薄型芯體 / SAP投料<br/>導流結構與高速包裝設備評估"]
+  GATE -->|"機構總成本方案勝出"| Q3B["Q3 投資路徑 B：B2B 效率基建<br/>大包裝箱規 / 棧板物流效率<br/>B2B 批次品管追溯系統"]
+  GATE -.->|"未見數據驗證前"| STOP["紀律紅線：暫緩大規模<br/>傳統黏貼式產能擴張"]
+
+  Q3A --> Q4["2027 Q4：分通路 SKU 與 2028 合約<br/>• 藥局版：專業分級選品服務<br/>• 電商版：高片數箱購與訂閱套組<br/>• 機構版：『每照護日成本』報價"]
+  Q3B --> Q4
+
+  classDef phase fill:#0F1B2E,stroke:#0F1B2E,color:#FFFFFF
+  classDef gate fill:#FEF3C7,stroke:#C59B27,color:#78350F
+  classDef path fill:#0D9488,stroke:#0F766E,color:#FFFFFF
+  classDef stop fill:#FFF1F2,stroke:#BE123C,color:#881337
+
+  class Q1,Q2,Q4 phase
+  class GATE gate
+  class Q3A,Q3B path
+  class STOP stop
+              </pre>
+            </div>
+          </div>
+
+          <!-- Q1-Q4 互動頁籤：詳細行動計畫與管理 KPI -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <div class="border-b border-slate-200 bg-slate-50 px-5 pt-4 flex flex-wrap gap-2" role="tablist">
+              <button onclick="switchQuarterTab('q1')" data-q="q1" class="q-tab px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg border-b-2 border-teal-600 text-navy-900 bg-white">Q1 實測與建庫</button>
+              <button onclick="switchQuarterTab('q2')" data-q="q2" class="q-tab px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-navy-900">Q2 場域驗證 Pilot</button>
+              <button onclick="switchQuarterTab('q3')" data-q="q3" class="q-tab px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-navy-900">Q3 產能與資本決策</button>
+              <button onclick="switchQuarterTab('q4')" data-q="q4" class="q-tab px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-navy-900">Q4 全通路與 2028 合約</button>
+            </div>
+            <div id="quarter-tab-content" class="p-6">
+              <!-- JS 動態渲染 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 7: 資料可信度、核心缺口與來源參考 -->
+        <!-- ================================================================ -->
+        <section id="sec-gaps" class="scroll-mt-20 space-y-6 pb-8">
+          <div>
+            <div class="section-eyebrow">Section 07 — Methodology, Gaps &amp; Citations</div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1.5">
+              資料可信度分級、四大研究缺口與參考文獻
+            </h2>
+          </div>
+
+          <!-- 四大資料缺口透明揭露 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5 flex gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0 border border-rose-200">01</div>
+              <div>
+                <h4 class="font-bold text-navy-900 text-sm">缺乏全品類零售 POS 公開市占</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">台灣目前無公開的成人失禁全品類 POS 資料，無法提供 2026 各品牌精確零售市占排名，通路商品上架數亦不能等同實際銷量。</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5 flex gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0 border border-rose-200">02</div>
+              <div>
+                <h4 class="font-bold text-navy-900 text-sm">公會產銷量與終端消費口徑不同</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">台灣區造紙公會數據屬產業出貨口徑（含外銷），無法直接拆出台灣境內終端消費量與日本/歐美進口品牌份額。</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5 flex gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0 border border-rose-200">03</div>
+              <div>
+                <h4 class="font-bold text-navy-900 text-sm">成人照護濕巾與一般濕巾混併統計</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">官方分類中成人專用大尺寸照護濕巾往往與一般家用/嬰兒濕巾混列，故本報告改採透明模型單獨推估（約 NT$ 2.0億）。</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5 flex gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0 border border-rose-200">04</div>
+              <div>
+                <h4 class="font-bold text-navy-900 text-sm">看護墊（尤以可洗式）無獨立官方統計</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">拋棄式與可重複使用防水看護中單缺乏獨立官方統計，機構實際合約成交價與 OEM 客戶別出貨亦屬未公開商業資訊。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 可摺疊參考來源清單 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
+            <button id="toggle-refs-btn" onclick="toggleReferences()" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="book-open" class="w-4 h-4 text-navy-700"></i>
+                <span class="font-bold text-navy-900 text-sm sm:text-base">主要公開資料與文獻來源清單（共 18 項核心參照）</span>
+              </div>
+              <i id="refs-chevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200"></i>
+            </button>
+            <div id="refs-panel" class="hidden border-t border-slate-200 px-6 py-5 bg-slate-50/50">
+              <ol class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-xs text-slate-600 list-decimal list-inside leading-relaxed">
+                <li>國發會《中華民國人口推估（2026年至2075年）》公開摘要</li>
+                <li>衛福部《114年1-12月各CMS等級各項服務使用人數》與各縣市A-G碼服務人數</li>
+                <li>大樹醫藥 2024 年報（引用台灣區造紙工業同業公會成人紙尿褲銷量）</li>
+                <li>富堡工業官方永續報告書《產業概況與未來發展》及 2023 年報（引用 Nielsen）</li>
+                <li>臺北榮民總醫院護理部《失禁性皮膚炎 (IAD) 的照護》健康e點通</li>
+                <li>PubMed: Prevalence of urinary incontinence and intention to seek treatment in the elderly</li>
+                <li>AnkeCare 專欄：台灣機構失禁率與紙尿褲使用率橫斷研究觀察</li>
+                <li>TENA 添寧台灣官網（產品分級架構與全通路據點列表）</li>
+                <li>維康官方線上商城（泌尿失禁品牌專區）與 PChome 24h 成人紙尿褲分類</li>
+                <li>衛生福利部東區老人之家 114 年度紙尿褲採購決標公告</li>
+                <li>泰陞國際 (Taisun) 官方公司介紹（OBM / OEM / ODM 製造業務）</li>
+                <li>經濟部標準檢驗局：CNS 13073 成人紙尿褲標準與 CNS 8157 濕巾商品檢驗說明</li>
+                <li>PubMed / PMC: Improving diaper design to address IAD &amp; Capacitive Diaper Sensor System (2024–2025)</li>
+                <li>金門縣政府《紙尿褲看護墊補助要點》與新竹縣身障耗材補助規範</li>
+                <li>大王愛適多 (Attento) 台灣官網吸收測試與穿戴指南</li>
+                <li>日和三層防水看護中單與日本白十字可洗式長照用品公開資訊</li>
+                <li>臺北市立萬芳醫院捐贈照護物資公告（耗材組合參考）</li>
+                <li>衛福部長期照顧輔具產品資料庫：AIoT 全自動排泄處理機資訊</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 頁尾結語 -->
+          <footer class="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
+            <div>
+              <strong class="text-navy-900">2027年台灣成人失禁照護用品市場深度研究報告</strong> · 互動式顧問簡報版
+            </div>
+            <div>基準日 2026-12-08 ｜ 所有模型推估值僅供營運規劃參考，不構成財報保證</div>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 全螢幕互動式 Mermaid 流程圖放大、縮放與拖曳檢視器 Modal -->
+  <!-- ====================================================================== -->
+  <div id="mermaid-modal" class="fixed inset-0 z-50 hidden flex-col bg-navy-950/85 backdrop-blur-sm">
+    <!-- 頂部控制列 -->
+    <div class="bg-navy-900 text-white px-4 sm:px-6 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="px-2 py-0.5 rounded bg-teal-600 text-[11px] font-bold shrink-0">向量放大模式</span>
+        <h3 id="mermaid-modal-title" class="font-semibold text-sm sm:text-base truncate">流程圖檢視器</h3>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="zoomModal(-0.2)" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition" title="縮小 (-)">
+          <i data-lucide="zoom-out" class="w-4 h-4"></i>
+        </button>
+        <span id="modal-zoom-label" class="font-mono text-xs px-2 py-1 rounded bg-navy-950/60 min-w-[54px] text-center">100%</span>
+        <button onclick="zoomModal(0.2)" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition" title="放大 (+)">
+          <i data-lucide="zoom-in" class="w-4 h-4"></i>
+        </button>
+        <button onclick="resetModalTransform()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium transition flex items-center gap-1" title="重設視角">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">重設</span>
+        </button>
+        <button onclick="fitModalToScreen()" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-medium transition hidden sm:flex items-center gap-1">
+          <i data-lucide="scan" class="w-3.5 h-3.5"></i>
+          符合視窗
+        </button>
+        <button onclick="closeMermaidModal()" class="ml-1 p-2 rounded-lg bg-rose-600/80 hover:bg-rose-600 transition" title="關閉 (ESC)">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 可拖曳與滾輪縮放的畫布區 -->
+    <div id="mermaid-modal-canvas" class="relative flex-1 overflow-hidden flex items-center justify-center">
+      <div id="mermaid-modal-stage" class="origin-center transition-transform duration-75 ease-out p-8">
+        <!-- SVG 動態複製至此 -->
+      </div>
+
+      <!-- 底部操作提示條 -->
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-navy-900/90 text-white text-xs shadow-lg pointer-events-none flex items-center gap-3 whitespace-nowrap">
+        <span>🖱️ 按住拖曳平移</span>
+        <span class="text-white/30">|</span>
+        <span>🔍 滾輪或按鈕自由縮放 (50%–350%)</span>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <span class="hidden sm:inline">ESC 關閉</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast (取代任何 alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-xl border border-white/15 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400"></i>
+    <span id="toast-msg">已更新</span>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 應用程式主腳本：圖表、互動資料、敏感度模型與 Mermaid 縮放引擎 -->
+  <!-- ====================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. 報告核心資料集 (嚴格對應 PDF 報告內容)
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: 'sec-hero', label: '封面與關鍵指標', num: '00' },
+      { id: 'sec-exec', label: '執行摘要與市場模型', num: '01' },
+      { id: 'sec-demand', label: '需求基本盤與場景', num: '02' },
+      { id: 'sec-market', label: '產銷量、價格與通路', num: '03' },
+      { id: 'sec-competition', label: '品牌競爭與供應結構', num: '04' },
+      { id: 'sec-tech', label: '技術、CNS法規與IAD', num: '05' },
+      { id: 'sec-strategy', label: '2027策略與分季計畫', num: '06' },
+      { id: 'sec-gaps', label: '資料缺口與參考文獻', num: '07' }
+    ];
+
+    const SCENARIOS_DATA = [
+      { scene: '輕度失禁、工作/外出', product: '男女專用護墊、吸水棉', reason: '薄、隱形、消臭、貼合身形', opp: '高', type: 'high' },
+      { scene: '自主活動高齡者', product: '薄型褲型 / 拉拉褲', reason: '像內褲、可自行穿脫、維持尊嚴', opp: '高', type: 'high' },
+      { scene: '居家中重度照護', product: '褲型 + 替換式尿片', reason: '成本控制、降低整件更換頻率', opp: '高', type: 'high' },
+      { scene: 'IAD 高風險皮膚照護', product: '高透氣吸收品 + 成人潔膚濕巾/免沖洗', reason: '降低濕悶與摩擦、預防皮膚炎', opp: '高附加價值', type: 'high' },
+      { scene: '臥床 / 夜間長時段', product: '黏貼式 + 夜用尿片 + 看護墊', reason: '防漏、高吸收量、減少夜班打擾', opp: '穩定', type: 'stable' },
+      { scene: '醫院 / 術後短期照護', product: '紙尿褲、看護墊、成人濕巾', reason: '短期便利、衛生防護需求', opp: '穩定', type: 'stable' },
+      { scene: '住宿式長照機構', product: '黏貼式 / 尿片 / 看護墊 / 濕巾', reason: '每次照護總成本、換片效率', opp: '高量低毛利', type: 'volume' }
+    ];
+
+    // 8大品牌產品線覆蓋矩陣 (2=核心完整, 1=部分/精選, 0=未見核心布局)
+    const BRAND_MATRIX = [
+      { brand: 'TENA 添寧 / Dr.P ProX', scores: [2, 2, 2, 2, 2, 2], note: '分級最完整，涵蓋男女護墊與皮膚照護系統' },
+      { brand: 'Lifree 來復易', scores: [2, 2, 2, 2, 1, 0], note: '依行動能力情境切分（自主→協助→臥床）' },
+      { brand: '包大人 Dr.P', scores: [0, 2, 2, 2, 2, 2], note: '大眾主流完整照護線，含純水成人濕巾' },
+      { brand: 'ANAN 安安 / FeelFree 安親', scores: [0, 2, 2, 2, 2, 2], note: '台灣製造雙品牌覆蓋大眾、機構與照護通路' },
+      { brand: '康乃馨 (康那香)', scores: [0, 1, 2, 2, 2, 2], note: '本土製造優勢，量販/藥局與標案並進' },
+      { brand: 'Attento 大王愛適多', scores: [1, 2, 2, 2, 0, 0], note: '日系進口中高價，具備輕失禁吸水棉' },
+      { brand: 'SunMate 尚美德', scores: [0, 1, 2, 1, 0, 0], note: '泰陞自有品牌並具強大 OEM/ODM 製造能力' },
+      { brand: 'Plenitud 護得住', scores: [2, 0, 0, 0, 0, 0], note: 'Kimberly-Clark 聚焦女性輕失禁與隱形護墊' }
+    ];
+
+    // 16個公開可驗證品牌名錄
+    const BRANDS_DIRECTORY = [
+      { name: '包大人 Dr.P', owner: '維達體系', categories: '黏貼、褲型、尿片、看護墊、濕巾', positioning: '大眾主流、完整照護', group: 'tw-mfg' },
+      { name: 'TENA添寧 / Dr.P ProX科研', owner: 'Essity 品牌；台灣由維達體系營運', categories: '黏貼、褲型、男女護墊、尿片、看護墊、皮膚照護', positioning: '專業/中高價、情境分級完整', group: 'intl' },
+      { name: 'Lifree 來復易', owner: 'Unicharm (嬌聯)', categories: '黏貼、褲型、尿片、男女輕失禁、看護墊', positioning: '日本技術、自立活動到臥床分級', group: 'intl' },
+      { name: 'ANAN 安安', owner: '富堡工業 (2023 Nielsen 估約12%市占)', categories: '黏貼、褲型、尿片、看護墊、濕巾', positioning: '台灣製造、大眾與機構主力', group: 'tw-mfg' },
+      { name: 'FeelFree 安親', owner: '富堡工業', categories: '黏貼、褲型、尿片、看護墊、濕巾', positioning: '價格競爭力、照護與電商通路', group: 'tw-mfg' },
+      { name: '安爽', owner: '富堡工業', categories: '成人失禁用品', positioning: '區隔型自有品牌', group: 'tw-mfg' },
+      { name: '康乃馨', owner: '康那香', categories: '黏貼、褲型、尿片、看護墊、濕巾', positioning: '台灣製造、量販/藥局與政府標案', group: 'tw-mfg' },
+      { name: 'SunMate 尚美德', owner: '泰陞國際 (Taisun)', categories: '黏貼、褲型、尿片', positioning: '台灣品牌、具 OBM/OEM/ODM 能力', group: 'tw-mfg' },
+      { name: 'Attento 大王愛適多', owner: 'Daio Paper (大王製紙)', categories: '黏貼、褲型、尿片、輕失禁吸水棉', positioning: '日本進口、中高價定位', group: 'intl' },
+      { name: 'Plenitud 護得住', owner: 'Kimberly-Clark (金百利克拉克)', categories: '輕失禁吸水棉 / 護墊', positioning: '聚焦輕失禁、女性化/隱形體驗', group: 'intl' },
+      { name: '樂爾寶 SOFT', owner: '仁宏醫療器材', categories: '褲型、尿片、看護墊', positioning: '專業醫材與照護通路', group: 'channel' },
+      { name: '包寧安', owner: '台灣市場品牌（製造關係待逐SKU核實）', categories: '成人紙尿褲等', positioning: '價格型 / 通路型', group: 'channel' },
+      { name: '安加適', owner: 'PChome 品牌頁可確認（製造者待確認）', categories: '成人失禁用品', positioning: '電商通路型品牌', group: 'channel' },
+      { name: '日本一番', owner: '大樹等通路可見（製造關係待確認）', categories: '成人紙尿褲等', positioning: '藥局通路型品牌', group: 'channel' },
+      { name: '奈森克林', owner: '公開通路可查成人照護品項', categories: '成人照護專用濕巾', positioning: '清潔照護相鄰市場', group: 'channel' },
+      { name: '白十字 / 日和等', owner: '日本長照品牌 / 台灣可洗看護產品', categories: '可洗式防水抗菌看護中單', positioning: '耐用品 / ESG 與機構替代方案', group: 'intl' }
+    ];
+
+    // Q1-Q4 季度詳細行動計畫
+    const QUARTER_PLANS = {
+      q1: {
+        title: '2027 Q1：全市場基準建庫、統一實測與需求深訪',
+        badge: 'Discovery & Benchmark',
+        focus: '建立跨品牌可比較的實驗室數據與真實照護痛點清單，禁止盲目立項。',
+        actions: [
+          '建置台灣全市場 SKU、規格與電商/藥局/機構動態價格資料庫。',
+          '以單一標準測法實測主要競品的「吸收速度、總吸收、回滲量、側漏與透氣性」。',
+          '完成三大核心角色深度訪談：自主活動使用者、家庭主要照顧者、長照機構照服員。'
+        ],
+        kpis: ['主要競品 SKU 覆蓋率', '實驗室統一標準測試完成率', '收斂前十大高頻照護痛點（不以新品數量作 KPI）']
+      },
+      q2: {
+        title: '2027 Q2：三組重點新品場域驗證（Pilot）',
+        badge: 'Field Validation',
+        focus: '以真實機構場域與零售首購數據，驗證產品在總成本與體驗上的競爭力。',
+        actions: [
+          '優先推進三組高潛力品類小規模驗證：薄型褲型、高吸收夜用尿片、成人大尺寸照護濕巾。',
+          '與數家護理之家或長照機構合作真實場域 Pilot，完整記錄照護流程數據。',
+          '於指定電商/醫材試點測試零售包裝訴求（生活化、去污名化）之轉換效果。'
+        ],
+        kpis: ['機構端：每人每日片數、漏尿率、夜班換片次數、床單更換率、IAD 皮膚事件與每次換片工時', '零售端：首次購買轉換率、第二次回購率']
+      },
+      q3: {
+        title: '2027 Q3：Stage-Gate 產能與設備資本投資決策',
+        badge: 'CAPEX & Supply Chain',
+        focus: '嚴格依據 Q2 實證數據決定資本支出方向，杜絕無數據支持的傳統黏貼式擴產。',
+        actions: [
+          '若薄型/褲型驗證達標：啟動彈性腰圍、薄型高 SAP 芯體、導流層與高速包裝設備評估。',
+          '若機構總成本方案勝出：優先投資大包裝規格、箱規棧板物流效率與 B2B 批號品管追溯。',
+          '維持 CAPEX 審慎紀律（因公開設備投資報價資訊有限，須依實際供應商報價進行 ROI 試算）。'
+        ],
+        kpis: ['單片有效吸收成本優化幅度', '每箱物流與倉儲空間利用率', '產線良率與品管追溯覆蓋率']
+      },
+      q4: {
+        title: '2027 Q4：分通路差異化 SKU 上市與 2028 年度合約',
+        badge: 'Omnichannel Rollout',
+        focus: '將成功驗證的產品線轉化為三套差異化通路打法與長期機構合約。',
+        actions: [
+          '藥局/醫材版：搭配「尺寸與失禁程度選品工具」，強化門市專業推薦力。',
+          '電商專屬版：主攻高片數箱購、90日定期購訂閱，以及「褲型＋尿片＋濕巾」照護套組。',
+          '機構/醫院版：導入「每照護日總成本（Cost per Resident Day）」實證型投標報價。'
+        ],
+        kpis: ['新品營收占比 & 褲型/輕失禁品類比重', '90日顧客回購率 & 尺寸不合退貨率', '漏尿客訴率、每住民每日耗材成本與品類毛利率']
+      }
+    };
+
+    // =========================================================================
+    // 2. 初始化導覽列、表格與互動元件
+    // =========================================================================
+    function initNavigation() {
+      const desktopNav = document.getElementById('desktop-nav-list');
+      const mobileNav = document.getElementById('mobile-nav-list');
+      const html = NAV_ITEMS.map(item => `
+        <a href="#${item.id}" data-target="${item.id}" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 transition">
+          <span class="font-mono text-[11px] text-slate-400 font-semibold w-5">${item.num}</span>
+          <span class="truncate">${item.label}</span>
+        </a>
+      `).join('');
+      desktopNav.innerHTML = html;
+      mobileNav.innerHTML = html;
+
+      // 行動端抽屜控制
+      const drawer = document.getElementById('mobile-drawer');
+      const openBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+      const closeDrawer = () => drawer.classList.add('hidden');
+      openBtn.addEventListener('click', () => drawer.classList.remove('hidden'));
+      closeBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+      // Scroll Spy 監聽
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            document.querySelectorAll('.nav-link').forEach(link => {
+              link.classList.toggle('active', link.dataset.target === id);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+
+      NAV_ITEMS.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderScenarioTable(filter = 'all') {
+      const tbody = document.getElementById('scenario-table-body');
+      const filtered = filter === 'all' ? SCENARIOS_DATA : SCENARIOS_DATA.filter(s => s.type === filter);
+      const badgeClass = {
+        high: 'bg-teal-50 text-teal-800 border border-teal-200',
+        stable: 'bg-sky-50 text-sky-800 border border-sky-200',
+        volume: 'bg-amber-50 text-amber-800 border border-amber-200'
+      };
+      tbody.innerHTML = filtered.map(row => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3.5 px-5 font-semibold text-navy-900 whitespace-nowrap">${row.scene}</td>
+          <td class="py-3.5 px-5 text-slate-700">${row.product}</td>
+          <td class="py-3.5 px-5 text-slate-600">${row.reason}</td>
+          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeClass[row.type]}">${row.opp}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function initScenarioFilters() {
+      document.querySelectorAll('.scenario-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.scenario-filter-btn').forEach(b => {
+            b.className = 'scenario-filter-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium transition';
+          });
+          btn.className = 'scenario-filter-btn px-3 py-1.5 rounded-full bg-navy-900 text-white font-medium transition';
+          renderScenarioTable(btn.dataset.filter);
+        });
+      });
+      renderScenarioTable('all');
+    }
+
+    function renderBrandMatrix() {
+      const tbody = document.getElementById('matrix-table-body');
+      const renderDot = (val) => {
+        if (val === 2) return `<span class="inline-block w-3.5 h-3.5 rounded-full bg-navy-900 shadow-sm" title="核心完整覆蓋"></span>`;
+        if (val === 1) return `<span class="inline-block w-3.5 h-3.5 rounded-full bg-teal-500/60 border border-teal-700" title="部分/精選品項"></span>`;
+        return `<span class="inline-block w-2.5 h-2.5 rounded-full bg-slate-200" title="未見核心布局"></span>`;
+      };
+      tbody.innerHTML = BRAND_MATRIX.map(item => `
+        <tr class="hover:bg-slate-50/90 transition">
+          <td class="py-3.5 px-5 font-semibold text-navy-900 whitespace-nowrap">${item.brand}</td>
+          ${item.scores.map(s => `<td class="py-3.5 px-3 text-center">${renderDot(s)}</td>`).join('')}
+          <td class="py-3.5 px-5 text-xs text-slate-600 hidden md:table-cell">${item.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderBrandsDirectory() {
+      const query = document.getElementById('brand-search').value.trim().toLowerCase();
+      const group = document.getElementById('brand-group-filter').value;
+      const tbody = document.getElementById('brands-directory-body');
+
+      const filtered = BRANDS_DIRECTORY.filter(b => {
+        const matchGroup = group === 'all' || b.group === group;
+        const matchText = !query || [b.name, b.owner, b.categories, b.positioning].join(' ').toLowerCase().includes(query);
+        return matchGroup && matchText;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">查無符合條件的品牌資料</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-5 font-bold text-navy-900 whitespace-nowrap">${b.name}</td>
+          <td class="py-3 px-4 text-slate-700">${b.owner}</td>
+          <td class="py-3 px-4 text-slate-600">${b.categories}</td>
+          <td class="py-3 px-5 text-slate-700 font-medium">${b.positioning}</td>
+        </tr>
+      `).join('');
+    }
+
+    function switchQuarterTab(q) {
+      document.querySelectorAll('.q-tab').forEach(tab => {
+        const active = tab.dataset.q === q;
+        tab.className = active
+          ? 'q-tab px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg border-b-2 border-teal-600 text-navy-900 bg-white'
+          : 'q-tab px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-navy-900';
+      });
+      const plan = QUARTER_PLANS[q];
+      document.getElementById('quarter-tab-content').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h4 class="font-bold text-navy-900 text-base">${plan.title}</h4>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">${plan.badge}</span>
+        </div>
+        <p class="text-sm text-slate-600 mb-5 pb-4 border-b border-slate-100">${plan.focus}</p>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-7">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">關鍵執行工作項目</div>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              ${plan.actions.map(a => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-2 shrink-0"></span><span>${a}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="md:col-span-5 bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2.5">管理層檢核 KPI</div>
+            <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700">
+              ${plan.kpis.map(k => `<li class="flex items-start gap-2"><span class="text-gold-600 font-bold">✓</span><span>${k}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReferences() {
+      const panel = document.getElementById('refs-panel');
+      const chevron = document.getElementById('refs-chevron');
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+      chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================================
+    // 3. 2027 敏感度試算器邏輯
+    // =========================================================================
+    const BASE_CORE = 73.6;
+    const BASE_ADJACENT = 9.95; // 7.7 + 2.0 + 0.25
+
+    function updateSimulator() {
+      const p = parseInt(document.getElementById('slider-penetration').value, 10);
+      const f = parseInt(document.getElementById('slider-frequency').value, 10);
+      const pr = parseInt(document.getElementById('slider-price').value, 10);
+
+      const fmtPct = (v) => v === 0 ? '0% (基準)' : `${v > 0 ? '+' : ''}${v}%`;
+      document.getElementById('val-penetration').textContent = fmtPct(p);
+      document.getElementById('val-frequency').textContent = fmtPct(f);
+      document.getElementById('val-price').textContent = fmtPct(pr);
+
+      // 核心吸收型用品受三參數乘數影響；相鄰品類隨滲透與單價微調 (彈性係數 0.5)
+      const simCore = BASE_CORE * (1 + p / 100) * (1 + f / 100) * (1 + pr / 100);
+      const simAdj = BASE_ADJACENT * (1 + (p * 0.5) / 100) * (1 + (pr * 0.3) / 100);
+      const simTotal = simCore + simAdj;
+
+      const deltaVal = simTotal - 83.55;
+      const deltaPct = (deltaVal / 83.55) * 100;
+
+      document.getElementById('sim-total').textContent = simTotal.toFixed(1);
+      document.getElementById('sim-core').textContent = `NT$ ${simCore.toFixed(1)}億`;
+      document.getElementById('sim-adjacent').textContent = `NT$ ${simAdj.toFixed(2)}億`;
+
+      const deltaEl = document.getElementById('sim-delta');
+      deltaEl.textContent = `${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(1)}% (${deltaVal >= 0 ? '+' : ''}NT$ ${deltaVal.toFixed(1)}億)`;
+      deltaEl.className = `font-mono font-bold ${deltaVal > 0.5 ? 'text-teal-700' : deltaVal < -0.5 ? 'text-rose-700' : 'text-slate-700'}`;
+
+      const badge = document.getElementById('sim-zone-badge');
+      if (simTotal < 74) {
+        badge.textContent = '落入保守區間';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-800';
+      } else if (simTotal <= 94) {
+        badge.textContent = '基準中位區間';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800';
+      } else {
+        badge.textContent = '進入樂觀成長區間';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900';
+      }
+    }
+
+    function applyPresetScenario(type) {
+      const p = document.getElementById('slider-penetration');
+      const f = document.getElementById('slider-frequency');
+      const pr = document.getElementById('slider-price');
+      if (type === 'conservative') {
+        p.value = -8; f.value = -7; pr.value = -7;
+        showToast('已套用「保守情境」參數組合（約 NT$ 67.3 億元）');
+      } else if (type === 'optimistic') {
+        p.value = 12; f.value = 6; pr.value = 10;
+        showToast('已套用「樂觀情境」參數組合（約 NT$ 106.5 億元）');
+      } else {
+        p.value = 0; f.value = 0; pr.value = 0;
+        showToast('已重置為「2027 基準中位數」參數');
+      }
+      updateSimulator();
+    }
+
+    // =========================================================================
+    // 4. Chart.js 全互動專業圖表群
+    // =========================================================================
+    Chart.defaults.font.family = '"Inter", "Noto Sans TC", sans-serif';
+    Chart.defaults.color = '#475569';
+
+    let pricingChartInstance = null;
+
+    function initCharts() {
+      // 圖表 1：2027 三情境零售市場規模
+      new Chart(document.getElementById('chart-scenarios'), {
+        type: 'bar',
+        data: {
+          labels: ['保守情境', '基準情境 (規劃中位數)', '樂觀情境'],
+          datasets: [{
+            label: '估算零售終端市場 (新台幣億元)',
+            data: [67.3, 83.5, 106.5],
+            backgroundColor: ['#94A3B8', '#0D9488', '#0F1B2E'],
+            borderRadius: 6,
+            barPercentage: 0.55
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F1B2E',
+              padding: 12,
+              callbacks: {
+                label: (ctx) => ` NT$ ${ctx.raw} 億元`,
+                afterLabel: (ctx) => {
+                  const notes = [
+                    '滲透率、使用頻次及單價均偏低',
+                    '最適合作為 2027 年度營運規劃基準',
+                    '輕失禁滲透、褲型升級與套組購買顯著成長'
+                  ];
+                  return ` 判讀：${notes[ctx.dataIndex]}`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 120,
+              grid: { color: '#F1F5F9' },
+              title: { display: true, text: '新台幣（億元）', font: { size: 11 } }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // 圖表 2：2027 基準品類結構甜甜圈圖
+      new Chart(document.getElementById('chart-category-mix'), {
+        type: 'doughnut',
+        data: {
+          labels: ['核心吸收型用品', '拋棄式看護墊', '成人專用照護濕巾', '可重複使用看護墊'],
+          datasets: [{
+            data: [73.6, 7.7, 2.0, 0.25],
+            backgroundColor: ['#0F1B2E', '#0D9488', '#C59B27', '#94A3B8'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF',
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F1B2E',
+              padding: 10,
+              callbacks: {
+                label: (ctx) => {
+                  const pct = ((ctx.raw / 83.55) * 100).toFixed(1);
+                  return ` ${ctx.label}：NT$ ${ctx.raw}億 (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // 圖表 3：台灣高齡人口與占比趨勢 (雙軸混合圖)
+      new Chart(document.getElementById('chart-demographics'), {
+        type: 'bar',
+        data: {
+          labels: ['2025年底 (實績)', '2026年 (推估)', '2027年 (前版參照)', '2035年 (推估)'],
+          datasets: [
+            {
+              type: 'bar',
+              label: '65歲以上人口 (萬人)',
+              data: [467.3, 485.8, 504.2, 629.9],
+              backgroundColor: ['#1E3A5F', '#0F1B2E', '#64748B', '#0D9488'],
+              borderRadius: 6,
+              barPercentage: 0.5,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: '高齡人口占比 (%)',
+              data: [20.06, 20.9, 21.8, 28.7],
+              borderColor: '#C59B27',
+              backgroundColor: '#C59B27',
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              tension: 0.25,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              backgroundColor: '#0F1B2E',
+              padding: 10
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 700,
+              grid: { color: '#F1F5F9' },
+              title: { display: true, text: '人口數（萬人）', font: { size: 11 } }
+            },
+            y1: {
+              position: 'right',
+              min: 15,
+              max: 32,
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: '占比（%）', font: { size: 11 } },
+              ticks: { callback: (v) => v + '%' }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // 圖表 4：產業成人紙尿褲銷量 (2018-2026)
+      new Chart(document.getElementById('chart-industry-volume'), {
+        type: 'line',
+        data: {
+          labels: ['2018', '2019', '2020', '2021', '2022', '2023', '2025(反推)', '2026(富堡估)'],
+          datasets: [{
+            label: '成人紙尿褲產業總銷量 (億片)',
+            data: [5.45, 5.80, 5.78, 5.84, 5.77, 5.53, 6.21, 6.38],
+            borderColor: '#0F1B2E',
+            backgroundColor: 'rgba(13, 148, 136, 0.12)',
+            fill: true,
+            tension: 0.28,
+            pointRadius: 5,
+            pointBackgroundColor: ['#0F1B2E', '#0F1B2E', '#0F1B2E', '#0F1B2E', '#0F1B2E', '#0F1B2E', '#C59B27', '#0D9488'],
+            pointBorderColor: '#FFFFFF',
+            pointBorderWidth: 2,
+            segment: {
+              borderDash: ctx => ctx.p0DataIndex >= 5 ? [6, 4] : undefined
+            }
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F1B2E',
+              padding: 10,
+              callbacks: {
+                label: (ctx) => ` ${ctx.raw} 億片`,
+                afterLabel: (ctx) => {
+                  if (ctx.dataIndex === 6) return ' 依 2026年 6.38億片及 +2.7% 反推（估算）';
+                  if (ctx.dataIndex === 7) return ' 富堡概況估計（內銷+2.9%、外銷+1.2%）';
+                  return ' 造紙公會 / 大樹年報公開資料';
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 5.0,
+              max: 6.7,
+              grid: { color: '#F1F5F9' },
+              title: { display: true, text: '銷售量（億片）', font: { size: 11 } }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // 圖表 5：單位價格基準（預設顯示吸收用品）
+      renderPricingChart('absorbent');
+
+      // 圖表 6：機會 vs 風險策略矩陣 (Bubble Chart)
+      new Chart(document.getElementById('chart-opportunity-matrix'), {
+        type: 'bubble',
+        data: {
+          datasets: [
+            {
+              label: 'A級優先投資',
+              backgroundColor: 'rgba(13, 148, 136, 0.85)',
+              borderColor: '#0F766E',
+              data: [
+                { x: 5.0, y: 9.0, r: 13, name: '薄型活動褲', advice: '優先投資｜切入自主活動高齡客群' },
+                { x: 5.5, y: 8.8, r: 12, name: '女性輕失禁', advice: '優先投資｜生活化、去污名化包裝' },
+                { x: 3.5, y: 8.5, r: 12, name: '夜用高吸收尿片', advice: '機構與居家共同核心，低風險高回報' },
+                { x: 5.0, y: 7.4, r: 10, name: '男性專用護墊', advice: '自攝護腺與術後醫療通路切入' }
+              ]
+            },
+            {
+              label: 'B級套組與規模補充',
+              backgroundColor: 'rgba(30, 58, 95, 0.82)',
+              borderColor: '#0F1B2E',
+              data: [
+                { x: 4.5, y: 7.1, r: 10, name: '成人大尺寸濕巾', advice: '適合與尿褲交叉銷售，建立照護套組' },
+                { x: 2.5, y: 5.6, r: 9, name: '拋棄式看護墊', advice: '成熟規模品，核心在於成本與物流效率' },
+                { x: 5.2, y: 4.0, r: 8, name: '可洗式看護墊', advice: '小眾穩定，作為 ESG 與特定場景補充' }
+              ]
+            },
+            {
+              label: '中長期 Pilot 佈局',
+              backgroundColor: 'rgba(197, 155, 39, 0.85)',
+              borderColor: '#A67C1E',
+              data: [
+                { x: 7.8, y: 8.0, r: 11, name: '智慧尿濕感測', advice: '先做機構 B2B Pilot，不先重資本量產' }
+              ]
+            },
+            {
+              label: '高風險警戒區',
+              backgroundColor: 'rgba(190, 18, 60, 0.82)',
+              borderColor: '#881337',
+              data: [
+                { x: 8.3, y: 5.0, r: 10, name: '一般黏貼式價格戰', advice: '不建議只靠低價擴產，應轉向效率升級' },
+                { x: 9.4, y: 7.5, r: 10, name: '抗菌/醫療功效宣稱', advice: '法規風險極高！無完整證據嚴禁過度宣稱' }
+              ]
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F1B2E',
+              padding: 12,
+              callbacks: {
+                title: (items) => items[0].raw.name,
+                label: (ctx) => [
+                  ` 市場吸引力指數：${ctx.raw.y} / 10`,
+                  ` 執行與法規風險：${ctx.raw.x} / 10`,
+                  ` 顧問建議：${ctx.raw.advice}`
+                ]
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 1,
+              max: 10.5,
+              grid: { color: '#F1F5F9' },
+              title: { display: true, text: '執行與法規風險（低 → 高）', font: { size: 11, weight: 'bold' } }
+            },
+            y: {
+              min: 2.5,
+              max: 10.2,
+              grid: { color: '#F1F5F9' },
+              title: { display: true, text: '2027 市場吸引力（低 → 高）', font: { size: 11, weight: 'bold' } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderPricingChart(mode) {
+      if (pricingChartInstance) pricingChartInstance.destroy();
+
+      const isAbsorbent = mode === 'absorbent';
+      const labels = isAbsorbent
+        ? ['Attento大王 L黏貼', 'TENA添寧 XXL黏貼', '安親 S-M復健褲', 'TENA 60×90看護墊', 'SunMate M黏貼', '來復易 褲型用尿片']
+        : ['安安 成人濕巾 (48抽)', '安親 照護濕巾 (80抽)', '包大人 純水濕巾 (80抽)'];
+
+      const values = isAbsorbent
+        ? [32.1, 25.9, 18.7, 12.4, 11.7, 6.76]
+        : [1.17, 0.80, 0.56];
+
+      const details = isAbsorbent
+        ? ['7片×8包 NT$1,799', '10片×6包 NT$1,555', '10片×6包 NT$1,120', '8片×12包 NT$1,188', '17片×6包 NT$1,196', '24片×6包 NT$973']
+        : ['48抽×24包 NT$1,350', '80抽×20包 NT$1,280', '80抽×24包 NT$1,080'];
+
+      const colors = isAbsorbent
+        ? ['#0F1B2E', '#1E3A5F', '#2A4E7C', '#C59B27', '#64748B', '#0D9488']
+        : ['#0F1B2E', '#1E3A5F', '#0D9488'];
+
+      pricingChartInstance = new Chart(document.getElementById('chart-pricing'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: isAbsorbent ? '單片價格 (NT$/片)' : '單張價格 (NT$/張)',
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 5,
+            barPercentage: 0.6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F1B2E',
+              padding: 10,
+              callbacks: {
+                label: (ctx) => ` NT$ ${ctx.raw} / ${isAbsorbent ? '片' : '張'}`,
+                afterLabel: (ctx) => ` 箱購樣本：${details[ctx.dataIndex]}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: '#F1F5F9' },
+              title: { display: true, text: isAbsorbent ? 'NT$ / 片' : 'NT$ / 張', font: { size: 11 } }
+            },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function switchPriceChart(mode) {
+      const btnAbs = document.getElementById('btn-price-absorbent');
+      const btnWipes = document.getElementById('btn-price-wipes');
+      const box = document.getElementById('pricing-insight-box');
+
+      if (mode === 'absorbent') {
+        btnAbs.className = 'px-2.5 py-1 rounded-md bg-white text-navy-900 font-semibold shadow-sm transition';
+        btnWipes.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-navy-900 transition';
+        box.innerHTML = '<strong>兩件式經濟性驗證：</strong>來復易褲型用尿片單價僅 <strong>NT$ 6.76/片</strong>，遠低於日系高吸收黏貼式（NT$ 32.1/片，價差近 4.7 倍），證實「外褲不每次換、內墊單獨換」具備顯著成本優勢。';
+      } else {
+        btnWipes.className = 'px-2.5 py-1 rounded-md bg-white text-navy-900 font-semibold shadow-sm transition';
+        btnAbs.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-navy-900 transition';
+        box.innerHTML = '<strong>成人濕巾招標提醒：</strong>公開樣本落於 <strong>NT$ 0.56～1.17/張</strong>，但 20×30cm 與 15×20cm 面積不等價；機構採購應改評比「每平方公分成本＋單次清潔張數」。';
+      }
+      renderPricingChart(mode);
+    }
+
+    // =========================================================================
+    // 5. Mermaid 渲染與高解析度向量全螢幕縮放 / 拖曳檢視器引擎
+    // =========================================================================
+    const modalState = {
+      scale: 1,
+      x: 0,
+      y: 0,
+      dragging: false,
+      startX: 0,
+      startY: 0
+    };
+
+    function applyModalTransform() {
+      const stage = document.getElementById('mermaid-modal-stage');
+      stage.style.transform = `translate(${modalState.x}px, ${modalState.y}px) scale(${modalState.scale})`;
+      document.getElementById('modal-zoom-label').textContent = `${Math.round(modalState.scale * 100)}%`;
+    }
+
+    function openMermaidModal(containerId, title) {
+      const sourceSvg = document.querySelector(`#${containerId} svg`);
+      if (!sourceSvg) {
+        showToast('流程圖正在初始化，請稍候再試');
+        return;
+      }
+
+      const modal = document.getElementById('mermaid-modal');
+      const stage = document.getElementById('mermaid-modal-stage');
+      document.getElementById('mermaid-modal-title').textContent = title;
+
+      // 複製純淨 SVG 並解除原本的 max-width 限制以確保放大清晰
+      const clonedSvg = sourceSvg.cloneNode(true);
+      clonedSvg.removeAttribute('style');
+      const viewBox = clonedSvg.getAttribute('viewBox');
+      if (viewBox) {
+        const parts = viewBox.split(/[\s,]+/).map(Number);
+        if (parts.length === 4 && parts[2] > 0) {
+          clonedSvg.setAttribute('width', Math.max(parts[2], 960));
+          clonedSvg.setAttribute('height', parts[3] * (Math.max(parts[2], 960) / parts[2]));
+        }
+      } else {
+        clonedSvg.style.minWidth = '960px';
+      }
+
+      stage.innerHTML = '';
+      stage.appendChild(clonedSvg);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      // 自動依視窗寬度計算最佳初始放大倍率
+      requestAnimationFrame(() => fitModalToScreen());
+    }
+
+    function fitModalToScreen() {
+      const canvas = document.getElementById('mermaid-modal-canvas');
+      const svg = document.querySelector('#mermaid-modal-stage svg');
+      if (!svg || !canvas) return;
+
+      const cw = canvas.clientWidth - 64;
+      const ch = canvas.clientHeight - 80;
+      const sw = svg.getBoundingClientRect().width / modalState.scale || 1000;
+      const sh = svg.getBoundingClientRect().height / modalState.scale || 500;
+
+      const fitScale = Math.min(cw / sw, ch / sh, 1.5);
+      modalState.scale = Math.max(0.55, Math.min(fitScale, 1.8));
+      modalState.x = 0;
+      modalState.y = 0;
+      applyModalTransform();
+    }
+
+    function zoomModal(delta) {
+      modalState.scale = Math.max(0.45, Math.min(3.5, modalState.scale + delta));
+      applyModalTransform();
+    }
+
+    function resetModalTransform() {
+      modalState.scale = 1.15;
+      modalState.x = 0;
+      modalState.y = 0;
+      applyModalTransform();
+    }
+
+    function closeMermaidModal() {
+      const modal = document.getElementById('mermaid-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function initModalInteractions() {
+      const canvas = document.getElementById('mermaid-modal-canvas');
+
+      // 滑鼠滾輪縮放
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.14 : -0.14;
+        zoomModal(delta);
+      }, { passive: false });
+
+      // Pointer 拖曳平移（同步相容桌機滑鼠與行動觸控）
+      canvas.addEventListener('pointerdown', (e) => {
+        modalState.dragging = true;
+        modalState.startX = e.clientX - modalState.x;
+        modalState.startY = e.clientY - modalState.y;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!modalState.dragging) return;
+        modalState.x = e.clientX - modalState.startX;
+        modalState.y = e.clientY - modalState.startY;
+        applyModalTransform();
+      });
+
+      const endDrag = () => { modalState.dragging = false; };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      // ESC 鍵關閉
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !document.getElementById('mermaid-modal').classList.contains('hidden')) {
+          closeMermaidModal();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. 啟動初始化
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // 初始化 Mermaid 顧問配色主題
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          securityLevel: 'loose',
+          flowchart: {
+            useMaxWidth: true,
+            htmlLabels: true,
+            curve: 'basis',
+            padding: 16
+          },
+          themeVariables: {
+            fontFamily: '"Inter", "Noto Sans TC", sans-serif',
+            fontSize: '13px',
+            primaryColor: '#0F1B2E',
+            primaryTextColor: '#FFFFFF',
+            primaryBorderColor: '#0F1B2E',
+            lineColor: '#64748B',
+            secondaryColor: '#F1F5F9',
+            tertiaryColor: '#F8FAFC',
+            clusterBkg: '#F8FAFC',
+            clusterBorder: '#CBD5E1'
+          }
+        });
+
+        await mermaid.run({ querySelector: '.mermaid' });
+      } catch (err) {
+        console.error('Mermaid render error:', err);
+      }
+
+      // 初始化圖示與所有互動模組
+      if (window.lucide) lucide.createIcons();
+      initNavigation();
+      initScenarioFilters();
+      renderBrandMatrix();
+      renderBrandsDirectory();
+      switchQuarterTab('q1');
+      initCharts();
+      initModalInteractions();
+
+      // 綁定品牌搜尋與敏感度滑桿
+      document.getElementById('brand-search').addEventListener('input', renderBrandsDirectory);
+      document.getElementById('brand-group-filter').addEventListener('change', renderBrandsDirectory);
+      ['slider-penetration', 'slider-frequency', 'slider-price'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSimulator);
+      });
+    });
+  </script>
+</body>
+</html>
